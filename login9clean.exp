@@ -1,0 +1,34 @@
+#!/usr/bin/expect -f
+
+set timeout -1
+set user "bandit9"
+set host "bandit.labs.overthewire.org"
+set password "4CKMh1JI91bUIZZPXDqGanal4xvAg0JM"
+set port 2220
+
+# Start SSH session
+spawn ssh -q -p $port $user@$host
+expect "password:"
+send "$password\r"
+
+# Wait for prompt
+expect -re {\$ $}
+
+# Run the password-extracting command
+send {grep -aPo '={2,} \K[A-Za-z0-9]+' data.txt | tail -n1\r\n}
+#send "grep -aPo '={2,} \\K[A-Za-z0-9]+' data.txt | tail -n1\r"
+
+# Capture output
+expect {
+    -re {([A-Za-z0-9]+)\r} {
+        set pw $expect_out(1,string)
+    }
+}
+
+# Output only the password
+puts $pw
+
+# Exit cleanly
+send "exit\r"
+expect eof
+

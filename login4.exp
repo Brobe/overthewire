@@ -1,0 +1,29 @@
+#!/usr/bin/expect -f
+
+set timeout -1
+set user "bandit4"
+set host "bandit.labs.overthewire.org"
+set password "2WmrDFRmJIq3IPxneAaMGhap0pFhF3NJ"
+set port 2220
+regexp {bandit([0-9]+)} $user -> num
+set next_num [expr {$num + 1}]
+set url "https://overthewire.org/wargames/bandit/bandit${next_num}.html"
+
+spawn ./get_url.sh $url 
+
+# Print everything the spawned process outputs
+expect {
+    eof {
+        # End of output
+    }
+    -re "(.*)\n" {
+        puts $expect_out(1,string)
+        exp_continue
+    }
+}
+
+spawn ssh $user@$host -p $port
+expect "password:"
+send "$password\r"
+interact
+

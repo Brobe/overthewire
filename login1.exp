@@ -1,0 +1,13 @@
+#!/usr/bin/expect -f
+
+set timeout -1
+set user "bandit1"
+set host "bandit.labs.overthewire.org"
+set password "ZjLjTmM6FvvyRnrb2rfNWOZOTa6ip5If"
+set port 2220
+
+spawn ssh $user@$host -p $port
+expect "password:"
+send "$password\r"
+interact
+

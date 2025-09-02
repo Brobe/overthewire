@@ -1,0 +1,51 @@
+./login0.exp
+(cat readme
+grep -oP '(?<=The password you are looking for is: )\S+' file.txt
+    ZjLjTmM6FvvyRnrb2rfNWOZOTa6ip5If
+
+./login1.exp
+cat < -
+    263JGJPfgU6LtdEvgfWU1XP5yac29mFx
+
+./login2.exp
+cat spaces\ in\ this\ filename
+    MNk8KNH3Usiio41PRUEoDFPqfxLPlSmx
+
+./login3.exp
+cat inhere/...Hiding-From-You
+    2WmrDFRmJIq3IPxneAaMGhap0pFhF3NJ
+
+./login4.exp
+cat inhere/-file07
+    4oQYVPkxZOOEOO5pTW81FB8j8lxXGUQw
+
+./login5.exp
+find . -type f -size 1033c ! -executable
+cat inhere/maybehere07/.file2
+    HWasnPhtq9AVKe0dmk45nxy20cvUa6EG
+
+./login6.exp
+find -type f -user bandit7 -group bandit6 -size 33c
+cat /./var/lib/dpkg/info/bandit7.password
+    morbNTDkSW6jIlUc0ymOdMaLnOlFVAaj
+
+./login7.exp
+grep "millionth" data.txt
+grep "(?<=millionth ).*" data.txt
+    dfwvzFQi4mU0wfNbFOe9RoWskMLg7eEc
+
+./login8.exp
+sort data.txt | uniq --unique
+    4CKMh1JI91bUIZZPXDqGanal4xvAg0JM
+
+./login9.exp
+grep -aoP '={2,} \K[A-Za-z0-9]+' data.txt | tail -n1
+    FGUW5ilLVJrxX9kMYMmlN4MgbpfMiqey
+
+./login10.exp
+base64 -d data.txt | grep -oP "(?<=The password is ).*"
+    dtR173fZKb0RRsDFSGsg2RWnpNVj3qRr
+
+./login11.exp
+cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m' | awk '{print $NF}'
+    7x16WNeHIi5YkIhWsfFIqoognUTyj9Q4
